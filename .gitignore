@@ -1,0 +1,6 @@
+.lake
+lake-manifest.json
+lakefile.local.toml
+__pycache__
+*.py[cod]
+*.log

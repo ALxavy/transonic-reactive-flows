@@ -1,0 +1,101 @@
+\section{临界背压及其次序}\label{chap:classification}
+
+\subsection{压力极值的相对大小}
+
+有 $2n$ 个转折点，并不能保证同一条水平线穿过全部 $2n+1$ 个单调段。以下记该网络为 $\ct_n$，以出口端压力 $\pf$ 为基准，证明所有极小值都低于 $\pf$，所有极大值都高于 $\pf$。
+
+\begin{lemma}\label{lem:heights}
+各极值与出口端压力之差满足
+\begin{equation}\label{eq:height}
+ 0.06t_i<A_i-\pf<1.46t_i,\qquad
+ 1.5t_i<\pf-B_i<26t_i .
+\end{equation}
+因而全部极值和两个端点值的次序为
+\begin{equation}\label{eq:order}
+ 0<B_n<\cdots<B_1<\pf<A_1<\cdots<A_n<\pin .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+固定 $i$，令 $t=yt_i$，其中 $0\le y\le4$。定义
+\[
+ S(y)=\int_0^y v\ee^{-v}\,\dd v=1-(1+y)\ee^{-y}.
+\]
+由式 \eqref{eq:g}，截至 $t$，第 $j$ 条链的第二步累计放热 $80t_j S(t/t_j)$。当 $j<i$ 时，用 $S\le1$ 对已释放的热量作上界。当 $j>i$ 时，用 $S(v)\le v^2/2$ 估计尚处在初期的反应。由于相邻时间尺度之比为 $500$，分别得到
+\[
+ \sum_{j<i}80t_j S(t/t_j)\le\frac{80t_i}{499},\qquad
+ \sum_{j>i}80t_j S(t/t_j)\le40t^2\sum_{j>i}\frac1{t_j}
+ \le\frac{40y^2t_i}{499}.
+\]
+第一步总放热率不超过 $0.1$。将式 \eqref{eq:variation} 从 $0$ 积分至 $yt_i<0.02$，利用引理 \ref{lem:short}。估计放热项的下界时只保留第 $i$ 条链的第二步，得
+\begin{equation}\label{eq:ptbound}
+ \begin{aligned}
+ \frac{\pt(yt_i)-\pf}{t_i}
+ &\ge 2.37y-0.316\left[80S(y)+\frac{80+40y^2}{499}+0.1y\right],\\
+ \frac{\pt(yt_i)-\pf}{t_i}
+ &\le 0.316\cdot15.3y-0.237\cdot80S(y).
+ \end{aligned}
+\end{equation}
+先看 $y=0.1$。积分 $v\ee^{-v}\le v(1-v+v^2/2)$，得 $S(0.1)<0.00468$。
+
+再看 $y=2$。由 $\ee^2>\sum_{j=0}^6 2^j/j!>300/41$ 得 $S(2)>0.59$。将这两个估计分别代入式 \eqref{eq:ptbound} 的下界与上界，得到
+\[
+ \pt(0.1t_i)>\pf+0.06t_i,\qquad
+ \pt(2t_i)<\pf-1.5t_i .
+\]
+两点分别位于通向 $A_i$ 的上升段和通向 $B_i$ 的下降段。为估计偏差上界，在 $y=t_i^a/t_i<0.3$ 处略去式 \eqref{eq:ptbound} 第二行的负项，在 $y=t_i^b/t_i<4$ 处略去第一行的正项并用 $S\le1$，可得
+\[
+ \frac{A_i-\pf}{t_i}<0.316\cdot15.3\cdot0.3<1.46,\qquad
+ \frac{\pf-B_i}{t_i}<0.316\left(80+\frac{720}{499}+0.4\right)<26 .
+\]
+由于 $500\cdot0.06>1.46$ 且 $500\cdot1.5>26$，每个区间 $[B_i,A_i]$ 都严格包含于下一个区间的内部。最后由 $t_n<0.005$、$\pf=912\sqrt5/875$ 及 $\pin>2.66$ 得 $B_n>0$、$A_n<\pin$，从而得到式 \eqref{eq:order}。
+\end{proof}
+
+\subsection{临界背压附近的激波位置}
+
+设 $t_c$ 为任一内点极值对应的时间，$p_c=\pt(t_c)$。由式 \eqref{eq:variation} 和命题 \ref{prop:folds}，
+\[
+ \dot{\pt}(t_c)=0,\qquad
+ K_c:=\ddot{\pt}(t_c)=a(t_c)\bigl(\dot\Gamma(t_c)-g'(t_c)\bigr)\ne0 .
+\]
+由引理 \ref{lem:global} 和 \ref{lem:coordinate}，波后初值问题没有声速退化，且 $t_s<0$。故可作泰勒展开
+\begin{equation}\label{eq:foldlocal}
+ \pt(t_c+h)-p_c=\tfrac12 K_ch^2+O(|h|^3).
+\end{equation}
+当背压穿过 $p_c$ 时，局部解数由零变为二或由二变为零。临界时的二重根只对应一个激波位置。具体地，当 $K_c(p_e-p_c)>0$ 且 $\Delta=|p_e-p_c|$ 充分小时，两侧各有一根。由余项不超过 $|K_c|h^2/4$，先得 $|h|=O(\sqrt\Delta)$，再代回得
+\[
+ t_\pm=t_c\pm\sqrt{2\Delta/|K_c|}+O(\Delta),\quad
+ s(t_-)-s(t_+)=2|\dot s(t_c)|\sqrt{2\Delta/|K_c|}+O(\Delta).
+\]
+这给出了两支激波合并时的平方根律。可见仅凭背压定位在极值附近很敏感，而推论 \ref{cor:inverse} 的估计在此仍然成立。管端处则因 $g(0)=0.1$ 且 $t_*>4t_n$，均有 $\dot{\pt}>0$，背压越过端点值时只增减一个解。
+
+\section{任意背压下的解数}
+
+\begin{theorem}[解数公式]\label{thm:count}
+对 $\ct_n$ 和任一背压 $p>0$，有
+\begin{equation}\label{eq:count}
+ N_{\ct_n}(p)=\1_{\{\pf<p<\pin\}}
+ +\sum_{i=1}^n\left(\1_{\{B_i<p<A_i\}}+\1_{\{B_i\le p\le A_i\}}\right).
+\end{equation}
+其中 $\1$ 为示性函数。每个整数 $0,1,\ldots,2n+1$ 都在非空开背压区间上取得。
+\end{theorem}
+
+\begin{proof}
+先避开极值和端点值。沿 $t$ 递增的方向，曲线从 $\pf$ 走到 $\pin$。向上穿过水平线 $p$ 的次数减去向下穿过的次数，恰为 $\1_{\{\pf<p<\pin\}}$。第 $i$ 个下降段贡献一次向下穿越，当且仅当 $B_i<p<A_i$。因此总数等于净穿越次数加上下降穿越次数的两倍。
+
+由式 \eqref{eq:order}，所有临界压力互异。背压恰为 $A_i$ 或 $B_i$ 时，相应两根合并为一根，故该项计一次。在 $\pf$ 和 $\pin$ 处扣除管端解，首项取零。即得式 \eqref{eq:count}。
+
+令 $B_0=A_0=\pf$，$A_{n+1}=\pin$。利用极值次序，逐段有
+\begin{equation}\label{eq:countopen}
+ N_{\ct_n}(p)=
+ \begin{cases}
+ 0,&0<p<B_n\ \text{或}\ p>\pin,\\
+ 2k,& B_{n-k+1}<p<B_{n-k},\quad 1\le k\le n,\\
+ 2(n-j)+1,& A_j<p<A_{j+1},\quad 0\le j\le n .
+ \end{cases}
+\end{equation}
+各区间均非空，故所有解数均可实现。特别地，最大解数恰在 $(\pf,A_1)$ 上取得。
+\end{proof}
+
+最后证明定理 \ref{thm:main} 的有限性断言。波后点火因子恒为一，组分由矩阵指数给出。式 \eqref{eq:up} 的超声速根为简单根，波后方程在 $d>0$ 时解析。由常微分方程对初值的解析依赖性及 $r_\tau=u>0$，出口条件给出 $[1,R]$ 邻域内的解析函数 $P(s)$。因 $\pin>\pf$，$P'$ 不恒为零，故在闭区间内只有有限个零点，单调段数有限。另一方面，$\ct_n$ 的深度恒为二，$n$ 却可任意大。结合第 \ref{chap:model} 章的两解上界及实例，定理 \ref{thm:main} 得证。
+

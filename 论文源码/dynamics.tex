@@ -1,0 +1,125 @@
+\chapter{单步反应的状态依赖性与激波稳定性}\label{chap:dynamic}
+
+\section{反应速率对出口压力的影响}
+
+定理 \ref{thm:main} 中，同一网络的放热率 $g(t)$ 只取决于停留时间。若反应速率还依赖局部状态，深度一的两解上界就可能失效。
+
+沿用第 \ref{chap:model} 章的入口与点火条件。设 $Y$ 为未反应物的质量分数，波前 $Y=1$，跨激波连续。引入反应进度 $a=-\tfrac25\log Y$。以 $D_t$ 表示物质导数，取波后反应律
+\begin{equation}\label{eq:dykin}
+ D_tY=-\tfrac52Y\Omega(\rho,p,Y),\qquad
+ D_ta=\Omega,\qquad Q(a)=0.4(1-\ee^{-5a/2}).
+\end{equation}
+给定整数 $\ell\ge2$ 和 $0<\varepsilon\le6\times10^{-5}$，令 $d_0=2\varepsilon/\ell$、$P_*=2.50645226$。以下构造光滑乘子 $\Omega$，使得
+\begin{equation}\label{eq:dyband}
+ \|\Omega-1\|_\infty\le(1-1/\ell)\varepsilon,\qquad
+ |p_e-P_*|\le0.002d_0\ \Longrightarrow\ N(p_e)=2\ell-1 .
+\end{equation}
+先令 $\Omega=\kappa$ 为常数，求出口压力 $\Pi(s,\kappa)$，再由局部状态确定 $\kappa$。
+
+记 $C=c^2$、$D=C-u^2$。由能量和动量守恒，
+\begin{equation}\label{eq:dyivp}
+ \begin{aligned}
+ C&=(49-4Y)/25-u^2/5,&
+ u'&=(0.4\kappa Y-2uC/r)/D=:F_c,\\
+ Y'&=-5\kappa Y/(2u)=:G_c,&
+ (u,Y)(s)&=(1.5/U(s),1).
+ \end{aligned}
+\end{equation}
+于是 $\Pi(s,\kappa)=10C(R)/(7R^2u(R))$。取 $Z=(u,Y)$、$f=(F_c,G_c)$。固定 $r$ 对参数求导，有 $Z_s'=f_ZZ_s$、$Z_\kappa'=f_ZZ_\kappa+f_\kappa$。由于初始位置随 $s$ 移动，初值为 $Z_s(s)=(-u(s)U'/U-F_c,-G_c)$，而 $Z_\kappa(s)=0$。
+
+在下列矩形上作区间积分，方法见附录 A。
+\[
+ \mathcal S=[1.21126462,1.21126500],\qquad
+ \mathcal K=[0.99994,1.00006].
+\]
+所得压力偏导数的上下界为
+\begin{equation}\label{eq:dycert}
+ -4.681<\Pi_s<-4.680,\qquad -0.01292<\Pi_\kappa<-0.01286.
+\end{equation}
+记两区间的端点为 $s_\pm,\kappa_\pm$。计算还给出 $\Pi(s_-,\kappa_+)-P_*>1.22\times10^{-7}$ 和 $\Pi(s_+,\kappa_-)-P_*<-1.09\times10^{-7}$。故对每个固定的 $\kappa\in\mathcal K$，存在唯一半径 $\sigma(\kappa)\in\mathcal S$ 使 $\Pi(\sigma(\kappa),\kappa)=P_*$。
+
+\section{单步反应的任意奇数解}
+
+由隐函数定理，$\sigma'=-\Pi_\kappa/\Pi_s<0$。在 $I=\sigma([1-\varepsilon,1+\varepsilon])$ 上，$x=1-\sigma^{-1}(s)$ 随 $s$ 递增，取遍 $[-\varepsilon,\varepsilon]$。因 $\Pi(s,1-x)=P_*$、$\Pi_\kappa<0$，
+\begin{equation}\label{eq:signK}
+ \operatorname{sgn}[\Pi(s,1-K(x))-P_*]=\operatorname{sgn}[K(x)-x].
+\end{equation}
+故在中心背压 $P_*$ 下，只需数出 $K(x)$ 的图像与直线 $y=x$ 的交点。
+
+将 $[-\varepsilon,\varepsilon]$ 等分为 $\ell$ 段，第 $i$ 段取常值 $K=x_i=-\varepsilon+(i-\tfrac12)d_0$。令 $c_i=(x_i+x_{i+1})/2$、$w=d_0/32$。在 $|x-c_i|<w$ 处改用光滑连接
+\[
+ K(x)=x_i+d_0 H_b((x-c_i)/w),\qquad
+ H_b(v)=\tfrac12[1+\tanh(2v/(1-v^2))].
+\]
+将 $H_b$ 向左、右分别光滑延拓为 $0$ 和 $1$。定义 $\kappa(s)=1-K(x(s))$，在 $I$ 外用两端的常值延拓。共有 $\ell$ 个平台和 $\ell-1$ 个过渡区。
+
+\subsection{由局部状态确定反应速率}
+
+为使各条轨道满足同一反应律，须由局部状态恢复 $\kappa(s)$。固定 $\kappa$ 时，$a=\kappa\tau$。固定 $r$，由引理 \ref{lem:coordinate} 得 $a_s=-\kappa\eta/u<0$。记 $B_J=J_\kappa$、$B_a=a_\kappa$，二者初值均为零。由 $u_J=-u/d$、$u_a=bY/d$ 得
+\begin{equation}\label{eq:dystates}
+ B_J'=\frac{2(1+u/d)}rB_J-\frac{2bY}{rd}B_a,\quad
+ B_a'=\frac1u+\frac{\kappa}{ud}B_J-\frac{\kappa bY}{u^2d}B_a .
+\end{equation}
+当 $s\in I$ 时，$R-s<0.04$。在 $B_a$ 首次回到零以前，$B_J\le0$，故 $B_a\le0.04/0.41<0.1$。由引理 \ref{lem:global} 和第一式，$|B_J|\le0.04\,\ee^{4.01\times0.04}\cdot0.66\cdot0.1<0.005$。若 $B_a$ 回到零，第二式将给出 $B_a'>0$，矛盾。
+
+因 $\kappa'\le0$ 且在 $I$ 外为零，故 $\partial_s[a(r;s,\kappa(s))]=a_s+\kappa' B_a<0$。于是可由 $(r,a)$ 唯一确定 $s=S(r,a)$，且逆函数光滑。由能量和质量守恒，
+\[
+ u^o=\sqrt{2[H_0+Q(a)-\gamma p/((\gamma-1)\rho)]},\qquad
+ r^o=\sqrt{2/(\rho u^o)}.
+\]
+令 $\Omega(\rho,p,Y)=\kappa(S(r^o,a))$。初值方程在端点附近可延拓，故逆函数在轨道集附近仍有定义。用光滑截断在该紧集的邻域外将 $\Omega$ 延拓为 $1$，保持 $|\Omega-1|\le\max_i|x_i|=\varepsilon-d_0/2$。各轨道均满足同一反应律，由初值唯一性可知没有遗漏。
+
+\subsection{背压区间内的精确计数}
+
+在 $I$ 内，实际压力为 $P(s)=\Pi(s,1-K(x(s)))$。每个平台上 $P'=\Pi_s<0$。在过渡区的中心部分 $|x-c_i|\le w/4$，有 $H_b'>0.7$，故 $K'>19$。由 $x'=\Pi_s(s,1-x)/\Pi_\kappa(s,1-x)>4.5/0.014$ 和式 \eqref{eq:dycert}，
+\[
+ P'=\Pi_s(s,\kappa(s))-\Pi_\kappa(s,\kappa(s))K'x'>0 .
+\]
+在过渡区的其余部分，由 $H_b$ 的单调性及 $w=d_0/32$，
+\[
+ |K(x)-x|\ge d_0\left[\tfrac12\tanh(8/15)-1/32\right]>0.2d_0 .
+\]
+由中值定理，$|P-P_*|\ge0.01286|K-x|>0.0024d_0$。由式 \eqref{eq:signK}，各过渡区中心部分的左端压力低于 $P_*$，右端高于 $P_*$。各平台的压力偏差则左正右负，且最外侧两个端点也满足 $|P-P_*|>0.012d_0/2$。在 $I$ 外，乘子固定，放热率至多为 $1.00006$，由式 \eqref{eq:variation} 和 \eqref{eq:Glo} 可知 $P$ 随 $s$ 严格下降。
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.94\linewidth]{figures/band.pdf}
+ \caption{状态依赖反应速率下的压力曲线与十一种激波位置}\label{fig:dyband}
+\end{figure}
+
+因此，对式 \eqref{eq:dyband} 中的每个背压，$\ell$ 个平台和 $\ell-1$ 个过渡区各有一根，区间外无根，合计 $2\ell-1$ 根。图 \ref{fig:dyband} 取 $\ell=6$、$\varepsilon=6\times10^{-5}$，阴影对应 $[2.50645222,2.50645230]$。当 $p_e=P_*$ 时，圆点和三角形分别对应 $x_i$ 和 $c_i$，按半径递增编号。
+
+这一构造只控制乘子的大小。若在波后轨道集的固定紧邻域内 $\Omega$ 按 $C^1$ 范数趋于 $1$，由初值问题及其变分方程的连续依赖性，$P$ 在 $[1,R]$ 上按 $C^1$ 范数趋于 $\Pi(\cdot,1)$。后者因 $g\le1$ 而导数处处为负，故充分小的 $C^1$ 扰动仍至多有一解。
+\FloatBarrier
+
+\section{不同稳态的稳定性}
+
+图 \ref{fig:dyband} 中哪些激波受扰动后能回到原位？以下概述所附未发表研究稿\cite{dynref}第 6、8、9、15 和 16 节的论证，完整谱界和非线性估计见该稿。
+
+\subsection{过渡区内的增长模态}
+
+设激波位移为 $\ee^{\lambda t}f_k(\omega)$，其中 $t$ 现表示物理时间，$-\Delta_{S^2}f_k=k^2f_k$。将非定常 Euler 方程和移动激波跃迁条件线性化，以单位前沿位移给出波后初值。由于 $0<u<c$，径向导数的系数矩阵可逆。将线性方程积分至出口，把压力扰动振幅记为 $E_{k^2}(\lambda)$。固定背压要求
+\[
+ E_{k^2}(\lambda)=0 .
+\]
+径向扰动对应 $k=0$。当 $\lambda=0$ 时，对稳态解关于半径求导即得同一线性问题，故 $E_0(0)=P'(s)$。在过渡区内的根处，这一数值为正。
+
+要得到增长模态，还需确定正实轴另一端的符号。记 $T_-=\int_s^R(c-u)^{-1}\dd r$，$(u_*,p_*)$ 为激波法向速度为 $V$ 时的波后迹。文献 \cite{dynref} 第 15 节由声学特征方程得到
+\[
+ \lim_{\lambda\to+\infty}\frac{\ee^{-\lambda T_-}E_0(\lambda)}{\lambda}
+ =C_0\bigl(\partial_V p_*-\rho(s+)c(s+)\partial_V u_*\bigr)_{V=0}<0,
+ \qquad C_0>0 .
+\]
+这里 $\partial_Vp_*=-4\rho_-U/(\gamma+1)<0$、$\partial_Vu_*=2(1+c_-^2/U^2)/(\gamma+1)>0$。因此连续实函数 $E_0$ 在正实轴上至少有一个零点，对应指数增长的径向模态。
+
+\subsection{平台内的稳定性条件}
+
+平台根位于平台内部，故在相应稳态轨道的邻域内，$\Omega$ 为常数。文献 \cite{dynref} 的径向估计给出
+\[
+ \Re\left(\frac{2\ee^{-\lambda T_-}E_0(\lambda)}{\lambda}\right)<-0.36
+ \qquad(\Re\lambda\ge0,\ \lambda\ne0).
+\]
+结合 $E_0(0)<0$ 可排除径向增长模态。三维结论另需所有角频率下的一致谱界和高阶能量估计\cite{met}。
+
+对完整球壳或可光滑反射的半球壳，文献 \cite{dynref} 定理 16.1 表明，在保持来流与背压的光滑相容小扰动下，六个奇数位稳态非线性指数稳定，五个偶数位稳态非线性不稳定。式 \eqref{eq:domain} 的锥管尚需处理激波与侧壁的交线。
+

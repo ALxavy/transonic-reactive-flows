@@ -1,0 +1,158 @@
+\section{停留时间与出口压力的变化率}\label{chap:variation}
+
+\subsection{激波位置与停留时间的一一对应}
+
+为用放热率判断压力的增减，先证明停留时间随激波半径严格递减。固定波后时间 $\tau$，令 $\eta=\partial_s r$、$B=\partial_s J$。此时各轨道的 $H(\tau)=H_0+Q(\tau)$ 相同，故 $\partial_sH=0$。对式 \eqref{eq:ivp} 求变分，再除以 $r_\tau=u$。由 $u_J=-u/d$、$F_r=-F/r$ 和 $F_J-F/d=2bu/(rd)=:a_1$，得
+\begin{equation}\label{eq:var1}
+ \eta'=-B/d,\qquad B'=a_1B-F\eta/r,\qquad
+ (\eta,B)|_{r=s}=(1,j'(s)).
+\end{equation}
+此处撇号表示沿轨道对 $r$ 求导。在 $\eta>0$ 的区间内令 $\beta=B/\eta$，则
+\begin{equation}\label{eq:beta}
+ \beta'=\mathcal L:=a_1\beta-\frac{2W}{r^2}+\frac{\beta^2}{d},
+ \qquad\beta(s)=j'(s).
+\end{equation}
+
+\begin{lemma}[停留时间的单调性]\label{lem:coordinate}
+映射 $s\mapsto t(s)$ 严格递减且导数处处为负。变分量在整段下游上满足
+\begin{equation}\label{eq:betaglobal}
+ -0.8<\beta\le 5/7,\qquad \mathcal L>-4.8,\qquad \eta>0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由上游动量方程，$j'=2c_-^2/(\gamma rU)$ 随 $r$ 递减，故 $0.408<j'\le5/7$。由引理 \ref{lem:global}，$a_1<0.573$。当 $\beta=5/7$ 时，
+\[
+ \mathcal L
+ \le 0.573\cdot(5/7)-2\cdot1.489/R^2+(5/7)^2/0.869<0 .
+\]
+即使初值取到 $5/7$，$\beta$ 也不能从下方越过此值。另一方面，
+\[
+ \mathcal L
+ =\frac{(\beta+bu/r)^2}{d}-\frac{2W}{r^2}-\frac{b^2u^2}{r^2d}.
+\]
+式 \eqref{eq:J} 给出 $(J/r^2)'=-2u/r^3$，在上游将 $J,u$ 换成 $j,U$ 后同样成立。由 $J(s)=j(s)$ 得 $J/r^2\le j(1)$，再用 $W<J$，得到
+\[
+ \mathcal L\ge -2j(1)-b^2\cdot0.87^2/0.869>-4.8 .
+\]
+积分得 $\beta>0.408-4.8(R-1)>-0.8$。结合 \eqref{eq:var1}，
+\[
+ \eta=\exp\left(-\int_s^r\frac{\beta(\xi)}{d(\xi)}\,\dd\xi\right).
+\]
+上述界排除了 $\eta$ 在出口及其上游首次为零的可能。对 $r(t(s);s)=R$ 求导可得 $\eta+ut_s=0$，从而 $t_s=-\eta/u<0$。
+\end{proof}
+
+记 $t_*=t(1)$。用反函数 $s=s(t)$ 定义 $\pt(t)=P(s(t))$，$0\le t\le t_*$。两种参数下的交点数相同，简单根处的导数符号相反。
+
+\subsection{压力变化率与激波定位}
+
+以下各量均在出口处取值。上点表示沿 $r=R$ 对停留时间 $t$ 求导。令
+\[
+ \Lambda=F-\beta,\qquad \Psi=H+u^2/2,\qquad \Gamma=\Psi\Lambda .
+\]
+由 $s_t=-u/\eta$，
+\[
+ \dot J=J_\tau+J_s s_t=u(F-\beta)=u\Lambda,\qquad \dot H=g(t).
+\]
+因此 $\dot W=\dot J-\dot u=(1+u/d)u\Lambda-bg/d$。利用 $Ju=Au^2+bH$ 及 $d=J-2Au$，有 $u(d+u)=b\Psi$，从而
+\begin{equation}\label{eq:variation}
+ \boxed{\quad \dot{\pt}=a(\Gamma-g),\qquad a=\frac{mb}{R^2d}>0 .\quad}
+\end{equation}
+当放热率 $g$ 向上穿过阈值 $\Gamma$，压力由升转降，反向穿越时则由降转升。阈值本身随流动而变，但由式 \eqref{eq:global} 和 \eqref{eq:betaglobal} 有
+\begin{equation}\label{eq:Glo}
+ \Gamma>4.5\left(2\cdot1.489/R-5/7\right)>7.5 .
+\end{equation}
+
+当 $t=0$ 时，激波位于出口，此时 $H=H_0$、$J=j(R)$、波后速度为 $u_{\mathrm f}=3/(2\sqrt5)$，且 $\beta=j'(R)$。由此得
+\begin{equation}\label{eq:pf}
+ \pf=\frac{912\sqrt5}{875},\qquad
+ \Gamma(0)=(H_0+u_{\mathrm f}^2/2)\frac{2(\sqrt5-u_{\mathrm f})}{R}
+ =\frac{1323\sqrt5}{250}.
+\end{equation}
+当 $s=1$ 时，积分得 $J(R)\ge j(1)+2(R-1)\cdot1.489/R$。再用 $u<0.87$，得
+\begin{equation}\label{eq:pin}
+ \pin>2.66,\qquad t_*\ge(R-1)/0.87>0.28 .
+\end{equation}
+因此 $\pin>\pf$，两者之间的每个背压至少对应一个管内解。
+
+\begin{cor}[由出口压力和密度确定激波位置]\label{cor:inverse}
+对同一已知网络，记两解的出口压力、密度之差为 $\Delta p_e,\Delta\rho_e$，则
+\begin{equation}\label{eq:inverse}
+ 1.35\,|\Delta s|\le \tfrac{25}{32}|\Delta p_e|+0.592\,|\Delta\rho_e|.
+\end{equation}
+\end{cor}
+\begin{proof}
+记 $J_e(s)=J(t(s);s)$。由 $\dot J=u\Lambda$ 和 $t_s=-\eta/u$，
+\[
+ -J_e'(s)=\eta\Lambda\ge\exp\!\left(-\frac{5(R-1)}{7\cdot0.869}\right)
+ \left(\frac{2\cdot1.489}{R}-\frac57\right)>1.35 .
+\]
+又 $J_e=u_e+R^2p_e/m$，且 $u_e=m/(R^2\rho_e)$。故 $|\Delta u_e|=(R^2/m)u_{e,1}u_{e,2}|\Delta\rho_e|\le0.592|\Delta\rho_e|$。由中值定理得式 \eqref{eq:inverse}。
+\end{proof}
+
+第 \ref{chap:comparison} 章中，反应速率还依赖密度。下面说明如何推广定位估计。
+
+固定解析函数 $h,Q$。设波后进度 $x$ 满足 $x(0)=0$、$x_\tau=h(x,\rho)>0$，$H=H_0+Q(x)$。设 $Q(0)=0$、$Q'\ge0$、$Q\le0.4$，在 $x\ge0$、$m/(0.87R^2)\le\rho\le m/0.41$ 上 $h$ 有界，$0\le\theta=\rho h_\rho/h\le1$。引理 \ref{lem:global} 保证到达出口时的进度 $X$ 有界。固定 $x$ 定义 $\eta=r_s$、$\beta=J_s/\eta$，仍令 $\Lambda=F-\beta$、$\Gamma=\Psi\Lambda$。对 $r_x=u/h=:f$、$J_x=fF$ 求变分，利用 $\rho=m/(r^2u)$ 得
+\[
+ \frac{\eta'}\eta=\frac{2\theta}r-\frac{(1+\theta)\beta}d,\qquad
+ \beta'=(1-\theta)\mathcal L+\theta\left[\frac{2W}{r^2}+\frac{2\beta(r\beta+u-2W)}{rd}\right].
+\]
+由 $J\ge33/14+0.408(r-1)$ 得 $2W-u=2J-3u>1.8r$。当 $0\le\beta\le1.8$，方括号内的量至多为 $2W/r^2\le2[j(1)-0.41/R^2]<4.2$，且 $\mathcal L<0.573\cdot1.8-2\cdot1.489/R^2+1.8^2/0.869<4.2$。当 $\beta<0$ 时，方括号为正，故 $\beta'>-4.8$。从起点或最近的零点积分得 $-1.2<\beta\le5/7+4.2(R-1)<1.8$，$\eta\ge\ee^{-0.9/0.869}$。由出口条件求导，得 $X_s=-\eta/f<0$、$\dd J_e/\dd X=f\Lambda$，从而
+\begin{equation}\label{eq:progress}
+ -J_e'=\eta\Lambda>0.20,\qquad \frac{\dd P}{\dd X}=a(\Gamma/h-Q'(X)).
+\end{equation}
+故式 \eqref{eq:inverse} 中的 $1.35$ 换成 $0.20$ 后仍成立。以下先回到 $h=1$ 的情形。
+
+\subsection{近出口交点的斜率估计}
+
+\begin{lemma}[交点处的阈值导数]\label{lem:short}
+当 $0\le t\le0.02$ 时，
+\begin{equation}\label{eq:short}
+ 0.237<a<0.316,\qquad 10<\Gamma<15.3 .
+\end{equation}
+在此区间内，若 $g(t)=\Gamma(t)$，则 $0<\dot\Gamma(t)<90$。
+\end{lemma}
+
+\begin{proof}
+由 $R-s\le0.87t\le0.0174$ 得 $s>1.23$。由式 \eqref{eq:up} 得 $U'=2Uc_-^2/[r(U^2-c_-^2)]\le4/3$。由于 $j'$ 递减且 $j'>0.408$，有 $-2.26<j''=(j'-2U')/r<0$。在出口处有 $j'(R)<0.409$。再用 $j(R)=39\sqrt5/35$ 得
+\[
+ j'(s)\le j'(R)+2.26(R-s)<0.48,\qquad
+ j(s)\ge j(R)-0.48(R-s)>2.48 .
+\]
+整个下游段有 $j(s)\le J\le j(R)(R/s)^2<2.60$，上界由 $J/r^2$ 递减和 $j(s)\le j(R)$ 得出。在矩形 $[2.48,2.60]\times[4.5,4.9]$ 上估计小根，结合式 \eqref{eq:beta} 得
+\begin{equation}\label{eq:box}
+ \begin{gathered}
+ 1.16<d<1.54,\quad 0.62<u<0.77,\quad 1.71<W<1.99,\\
+ 2.73<F<3.25,\quad 0.31<\beta<0.48,\quad -4.8<\mathcal L<0 .
+ \end{gathered}
+\end{equation}
+其中 $\beta\ge j'(s)-4.8(R-s)>0.31$。函数 $\mathcal L$ 在 $\beta\in[0,5/7]$ 上是凸二次式，两个端点上的值均为负，故 $\beta$ 递减。代入 $a$ 及 $\Psi(F-\beta)$ 即得式 \eqref{eq:short}。
+
+为估计 $\dot\Gamma$，还要考察 $\beta$ 随激波半径的变化。固定 $\tau$，令 $E=\beta_s/\eta$。对 $\beta_\tau=u\mathcal L$ 求变分，由 $\mathcal L_\beta=a_1+2\beta/d$ 及式 \eqref{eq:var1} 可得
+\begin{equation}\label{eq:evar}
+ E'=(a_1+3\beta/d)E+\mathcal L_r+\beta\mathcal L_J-\beta\mathcal L/d,\qquad
+ E(s)=j''(s).
+\end{equation}
+其中 $\mathcal L_r$ 和 $\mathcal L_J$ 均在固定 $H,\beta$ 时计算。例如 $(a_1)_r=-a_1/r$、$(a_1)_J=-a_1(1/d+J/d^2)$，由 \eqref{eq:box} 直接得到 $|\mathcal L_r|<9,\ |\mathcal L_J|<5$。故线性方程 \eqref{eq:evar} 的系数小于 $2$，非齐次项的绝对值小于 $14$，全段有
+\[
+ |E|\le\ee^{0.04}(2.26+0.02\cdot14)<3 .
+\]
+
+出口处 $\dot\beta=u(\mathcal L-E)$。当 $g=\Gamma$ 时，$\dot W=\dot F=0$，$\dot u=\dot J=u\Lambda$，故
+\begin{equation}\label{eq:Gder}
+ \dot\Gamma=(\Psi+u^2)\Lambda^2-\Psi u(\mathcal L-E).
+\end{equation}
+因为 $2.25<\Lambda<3$、$4.5<\Psi<5.2$，该导数的下界可取 $4.5\cdot2.25^2-5.2\cdot0.77\cdot3>0$，上界可取 $5.8\cdot3^2+5.2\cdot0.77(4.8+3)<90$。
+\end{proof}
+
+\section{深度一网络的解数分类}
+
+当 $D(\ct)\le1$ 时，可达且有出边的组分 $j$ 只能由入口供给。令 $\kappa_j=\sum_{j\to h}k_{jh}$，则 $Y_j(t)=Y_j(0)\ee^{-\kappa_jt}$。代入式 \eqref{eq:heat} 得
+\[
+ g(t)=\sum_j q_j\kappa_j\ee^{-\kappa_jt},\qquad q_j=\frac{Y_j(0)}{\kappa_j}\sum_{j\to h}k_{jh}(e_j-e_h).
+\]
+由 $q_j\ge0$、$\sum_jq_j\le0.4$ 及 $x\ee^{-x}\le1/\ee$，知 $g$ 非增且 $tg(t)\le0.4/\ee$。由式 \eqref{eq:Glo}，$g=\Gamma$ 只可能在 $t<0.02$ 时发生。由引理 \ref{lem:short}，$g-\Gamma$ 在每个零点的导数都为负，故至多有一个零点。
+
+若 $g(0)\le\Gamma(0)$，则 $\pt$ 严格递增，仅在 $\pf<p_e<\pin$ 时有解且唯一。若 $g(0)>\Gamma(0)$，因 $g(t_*)<7.5<\Gamma(t_*)$，$\pt$ 先降后升，有唯一极小值 $P_{\min}$。当 $P_{\min}<p_e<\pf$ 时有两解，当 $p_e=P_{\min}$ 或 $\pf\le p_e<\pin$ 时有一解，其余背压下均无解。
+
+取 $g(t)=16\ee^{-40t}$，则 $Q(\infty)=0.4$、$g(0)>\Gamma(0)$，故 $\mathcal M(1)=2$。

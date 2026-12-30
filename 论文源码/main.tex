@@ -1,0 +1,192 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=-4,oneside,openany,fontset=none]{ctexrep}
+\usepackage[a4paper,left=85.08bp,right=70.88bp,top=72.5bp,bottom=81bp]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,tikz,pdfpages,eso-pic,
+  caption,fancyhdr,titletoc,placeins}
+\usetikzlibrary{arrows.meta}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont[AutoFakeBold=2.85,AutoFakeSlant=.15]{SimSun}
+  \setCJKmonofont{SimSun}
+  % SimHei has one weight. Match the Word template's 2.86% stroke for bold.
+  \setCJKsansfont[AutoFakeBold=2.85,AutoFakeSlant=.15]{SimHei}
+  \newfontfamily\docDengWest{DengXian}
+  \setCJKfamilyfont{doctoc}{DengXian}
+}{
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf,AutoFakeSlant=.15]{FandolSong-Regular.otf}
+  \setCJKmonofont{FandolFang-Regular.otf}
+  \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+  \newcommand{\docDengWest}{\sffamily}
+  \setCJKfamilyfont{doctoc}{FandolHei-Regular.otf}
+}
+\providecommand{\heiti}{\CJKfamily{\CJKsfdefault}}
+\providecommand{\songti}{\CJKfamily{\CJKrmdefault}}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\IfFontExistsTF{Times New Roman}{%
+ \setmathfont[range=up/{num,latin,Latin},Script=Latin,SizeFeatures={{Size=-7.7},{Size=7.7-10.4},{Size=10.4-}}]{Times New Roman}%
+ \setmathfont[range=it/{latin,Latin},Script=Latin,SizeFeatures={{Size=-7.7},{Size=7.7-10.4},{Size=10.4-}}]{Times New Roman Italic}%
+}{}
+\usepackage[unicode,hidelinks,bookmarksnumbered,linktoc=all]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\hypersetup{pdftitle={三维锥形扩张管道中的跨声速燃烧反应流},
+pdfauthor={},pdfsubject={Anonymous research manuscript}}
+
+\ctexset{chapter={name={,},number=\arabic{chapter},format=\centering\rmfamily\heiti\bfseries\zihao{-2},
+ beforeskip=0bp,afterskip=12.1bp,aftername=\hspace{12bp},pagestyle=empty},
+ section={format=\raggedright\rmfamily\heiti\zihao{4},aftername=\hspace{7bp},beforeskip=10bp,afterskip=12bp},
+ subsection={format=\raggedright\rmfamily\heiti\zihao{-4},aftername=\hspace{6bp},beforeskip=9bp,afterskip=9bp},
+ contentsname={目\quad 录},bibname={参考文献}}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\pagestyle{empty}
+\newif\ifDocBody \DocBodyfalse
+\newif\ifDocNumber \DocNumberfalse
+\newcommand{\docrunning}{%
+\AddToShipoutPictureFG{%
+ \AtPageUpperLeft{%
+  \ifDocBody
+   \put(\LenToUnit{90bp},\LenToUnit{-58.4bp}){\fontsize{10.5bp}{11bp}\selectfont \thesistitle}%
+   \put(\LenToUnit{90bp},\LenToUnit{-64.27bp}){\rule{415.28bp}{.72bp}}%
+   \ifDocNumber
+    \put(\LenToUnit{297.64bp},\LenToUnit{-769.1bp}){\makebox[0pt]{\rmfamily\fontsize{9bp}{10bp}\selectfont\thepage}}%
+   \fi
+  \else
+   \put(\LenToUnit{85.08bp},\LenToUnit{-58.4bp}){\fontsize{10.5bp}{11bp}\selectfont \thesistitle}%
+   \put(\LenToUnit{85.05bp},\LenToUnit{-64.27bp}){\rule{439.35bp}{.72bp}}%
+   \ifDocNumber
+    \put(\LenToUnit{304.74bp},\LenToUnit{-776.05bp}){\makebox[0pt]{\rmfamily\fontsize{9bp}{10bp}\selectfont\thepage}}%
+   \fi
+  \fi
+ }%
+}}
+\newcommand{\fronthead}[2]{%
+  \par\noindent\makebox[\linewidth][c]{{\fontsize{18bp}{22bp}\selectfont #1#2}}\par}
+\newcommand{\frontstart}[4]{%
+ \phantomsection\addcontentsline{toc}{chapter}{#3}%
+ \fronthead{#1}{#2}\vspace{#4}\par}
+\makeatletter
+% Directory text is generated from the same .toc entries as the PDF bookmarks.
+% Baseline gaps (bp) follow page 5 of the supplied Word-exported template.
+\newcount\docprev
+\newdimen\docindent
+\newdimen\docstep
+\newcommand{\docnexttoc}{\par\clearpage\docprev=0\relax\vspace*{9bp}}
+\newcommand{\doclevelchapter}{1}
+\newcommand{\doclevelsection}{2}
+\newcommand{\doclevelsubsection}{3}
+\newcommand{\doctocline}[4]{%
+ \par\begingroup
+ \edef\doclvl{\csname doclevel#1\endcsname}%
+ \ifcase\doclvl\relax\or
+  \rmfamily\heiti\fontsize{14.05bp}{18bp}\selectfont\docindent=0pt
+  \docstep=\ifcase\docprev 35.68bp\or 36.2bp\or 30.8bp\or 29.4bp\fi\relax
+  \def\numberline##1{\bfseries\makebox[21.96bp][l]{##1}}%
+ \or
+  \rmfamily\songti\fontsize{12bp}{16bp}\selectfont\docindent=10.92bp
+  \docstep=\ifcase\docprev 23.7bp\or 27.85bp\or 23.7bp\or 22.75bp\fi\relax
+  \def\numberline##1{##1\enspace}%
+ \or
+  \docDengWest\CJKfamily{doctoc}\fontsize{11.1bp}{14bp}\selectfont\docindent=21.96bp
+  \docstep=\ifcase\docprev 21.84bp\or 23bp\or 21.9bp\or 21.84bp\fi\relax
+  \def\numberline##1{##1\enspace}%
+ \fi
+ \vskip\docstep\nointerlineskip
+ \hbox to \linewidth{\hskip\docindent\smash{\hyperlink{#4}{#2}}\hskip2.1bp
+  \leaders\hbox{\smash{.}}\hfill\hskip1.3bp\smash{\hyperlink{#4}{#3}}}%
+ \global\docprev=\doclvl\relax
+ \endgroup}
+\newcommand{\doctoc}{%
+ \vspace*{41.5bp}%
+ \fronthead{\heiti\bfseries}{目\hspace{1em}录}%
+ \begingroup\docprev=0\relax\let\contentsline\doctocline
+ \@starttoc{toc}\endgroup}
+\makeatother
+\DeclareCaptionFont{doccap}{\rmfamily\mdseries\heiti\fontsize{12bp}{16bp}\selectfont}
+\DeclareCaptionLabelFormat{docnum}{#1\hspace{3bp}\textbf{#2}}
+\DeclareCaptionLabelSeparator{docsep}{\hspace{6bp}}
+\captionsetup{font=doccap,labelformat=docnum,labelsep=docsep,skip=6bp}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\numberwithin{equation}{section}
+\renewcommand{\proofname}{\normalfont\rmfamily\heiti 证明}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+ \topsep4bp\relax\trivlist\item[\hskip\labelsep #1\quad]\ignorespaces}
+ {\popQED\endtrivlist\@endpefalse}
+\makeatother
+\renewcommand{\qedsymbol}{$\mdlgwhtsquare$}
+\newtheoremstyle{doc}{5bp}{5bp}{\normalfont}{0pt}{\rmfamily\heiti}{\quad}{0pt}{\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
+\theoremstyle{doc}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{prop}[theorem]{命题}
+\newtheorem{cor}[theorem]{推论}
+\newtheorem{remark}[theorem]{说明}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pf}{P_{\mathrm f}}
+\newcommand{\pin}{P_{\mathrm{in}}}
+\newcommand{\pt}{\mathcal P}
+\newcommand{\ct}{\mathcal N}
+\newcommand{\regulartext}{\fontsize{12bp}{23bp}\selectfont\setlength{\parindent}{2em}}
+\newcommand{\compacttext}{\fontsize{12bp}{20bp}\selectfont\setlength{\parindent}{2em}}
+\newcommand{\heading}[1]{\ctexset{chapter/format={\centering\rmfamily\heiti\mdseries\zihao{-2}}}\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+
+\newcommand{\thesistitle}{三维锥形扩张管道中的跨声速燃烧反应流}
+\newcounter{docappendixpart}
+\newcommand{\appendixsection}[1]{%
+ \refstepcounter{docappendixpart}%
+ \section*{附 A\arabic{docappendixpart}\enspace #1}%
+}
+\newenvironment{docRefs}{\begin{list}{[\arabic{enumi}]}{\usecounter{enumi}\setlength{\leftmargin}{1.27cm}
+ \setlength{\labelwidth}{1.10cm}\setlength{\labelsep}{.17cm}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+ \renewcommand{\makelabel}[1]{##1\hfil}}}{\end{list}}
+\makeatletter
+\newcommand{\sourceentry}[1]{\item\hypertarget{cite.#1}{}\protected@write\@auxout{}{\string\bibcite{#1}{\arabic{enumi}}}}
+\makeatother
+\newcommand{\RefDOI}[1]{\href{https://doi.org/#1}{DOI: {\urlstyle{same}\nolinkurl{#1}}}}
+\newcommand{\appsec}[1]{\section*{#1}}
+\linespread{1}\selectfont
+\setlength{\parskip}{0pt}
+\setlength{\jot}{3bp}
+\setlength{\intextsep}{8bp plus 1bp minus 1bp}
+\setlength{\textfloatsep}{9bp plus 1bp minus 1bp}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\AtBeginDocument{\abovedisplayskip=5bp plus 1bp minus 1bp\belowdisplayskip=5bp plus 1bp minus 1bp
+\abovedisplayshortskip=4bp\belowdisplayshortskip=5bp}
+\begin{document}
+\pagenumbering{gobble}
+\docrunning
+\pagenumbering{Roman}
+\DocNumbertrue
+\compacttext
+\input{frontmatter}
+\clearpage
+\DocNumberfalse
+\newgeometry{left=85.08bp,right=70.88bp,top=69bp,bottom=81bp}
+\doctoc
+\clearpage
+\newgeometry{left=90bp,right=90bp,top=74.3bp,bottom=103bp}
+\DocBodytrue
+\DocNumbertrue
+\pagenumbering{arabic}
+\regulartext
+\input{introduction}
+\input{model}
+\input{sensitivity}
+\input{construct}
+\input{classification}
+\input{five}
+\addtocontents{toc}{\protect\docnexttoc}
+\input{comparison}
+\input{dynamics}
+\input{conclusion}
+\input{references}
+\compacttext
+\input{appendix}
+\regulartext
+\end{document}

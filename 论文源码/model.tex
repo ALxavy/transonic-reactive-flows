@@ -1,0 +1,124 @@
+\chapter{径向激波与出口压力}\label{chap:model}
+
+\section{管道几何与反应网络}
+
+取锥顶为原点，径向坐标为 $r$，方向为 $\omega$。给定锥管和边界条件
+\begin{equation}\label{eq:domain}
+ \begin{gathered}
+ \Omega=\{r\omega:1<r<R,\ \omega\in\Sigma\},\qquad R=5/4,\\
+ \Sigma=\{\omega\in S^2:\angle(\omega,e_3)<\pi/3\},\\
+ (\rho,u,p)\big|_{r=1}=(1,2,5/7),\qquad p\big|_{r=R}=p_e .
+ \end{gathered}
+\end{equation}
+这里 $\rho,u,p$ 依次表示密度、径向速度和静压。径向速度场 $u(r)e_r$ 与锥壁相切，满足滑移条件。各量均已无量纲化。取气体常数为 $1$，比热比为 $\gamma=7/5$。记温度为 $T=p/\rho$，声速为 $c=\sqrt{\gamma T}$。令
+\[
+ H=\frac{u^2}{2}+\frac{c^2}{\gamma-1},\qquad
+ e_{\rm ch}(Y)=\sum_i e_iY_i .
+\]
+其中 $H$ 为显焓与动能之和，$Y_i$ 和 $e_i$ 分别为组分 $i$ 的质量分数和比化学能。
+
+用有限无环有向图表示反应网络。边 $i\to j$ 表示速率常数为 $k_{ij}>0$ 的一级反应。每转移一单位质量，释放热量 $e_i-e_j\ge0$。完全点火时，组分 $i$ 的净生成率为
+\begin{equation}\label{eq:omega}
+ \omega_i(Y)=\sum_{j\to i}k_{ji}Y_j-\sum_{i\to j}k_{ij}Y_i .
+\end{equation}
+入口质量分数非负且和为一。引入光滑点火因子 $0\le\phi(T)\le1$，当 $T\le0.8$ 时恒为零，$T\ge0.95$ 时恒为一。完全点火后，以微团运动时间 $\tau$ 为自变量，组分满足 $\dd Y_i/\dd\tau=\omega_i(Y)$。由式 \eqref{eq:omega}，$\sum_i\omega_i=0$，且在非负区域内 $Y_i=0$ 时 $\omega_i\ge0$，故各质量分数始终非负且总和不变。
+
+单位质量的瞬时放热率及累计放热量记为
+\begin{equation}\label{eq:heat}
+ \begin{aligned}
+  g(\tau)&=-\frac{\dd e_{\rm ch}}{\dd\tau}
+   =\sum_{i\to j}(e_i-e_j)k_{ij}Y_i(\tau),\\
+  Q(\tau)&=\int_0^\tau g(v)\,\dd v .
+ \end{aligned}
+\end{equation}
+要求 $Q(\infty)\le0.4$。这一条件限制了放热率曲线下方的面积，仍允许出现持续时间很短的高峰。
+
+\section{激波两侧的守恒关系}
+
+令 $m$ 为单位立体角的恒定质量流率，撇号表示对 $r$ 求导。径向守恒方程为
+\begin{equation}\label{eq:radial}
+ \begin{gathered}
+ r^2\rho u=m=2,\qquad [r^2(\rho u^2+p)]'=2rp,\\
+ (H+e_{\rm ch})'=0,\qquad
+ uY_i'=\phi(T)\omega_i(Y).
+ \end{gathered}
+\end{equation}
+动量式可由 $(\rho u^2)'+2\rho u^2/r+p'=0$ 乘以 $r^2$ 得出。令 $A=(\gamma+1)/(2\gamma)=6/7$、$b=(\gamma-1)/\gamma=2/7$，定义
+\begin{equation}\label{eq:J}
+ J=u+\frac{p}{\rho u}=Au+\frac{bH}{u},\qquad
+ W=J-u,\qquad J'=\frac{2W}{r}=:F .
+\end{equation}
+第一式来自 $bH=bu^2/2+p/\rho$。其中 $W=p/(\rho u)$，因此静压为 $mW/r^2$。
+
+入口马赫数为 $2$，显焓与动能之和 $H_0=9/2$。先求无反应的上游等熵解。此时 $c_-^2=\rho^{\gamma-1}$、$H=H_0$。令 $U$ 为上游速度，消去密度得
+\begin{equation}\label{eq:up}
+ [ (9-U^2)/5]^5 U^2r^4=4,\qquad
+ 2\le U\le\sqrt5,\qquad j(r)=AU+bH_0/U .
+\end{equation}
+左端在 $2\le U<3$ 上随 $U$ 严格递减，故 $U$ 随 $r$ 从 $2$ 增至 $\sqrt5$。由 $c_-^2=(9-U^2)/5$，全段 $T\le5/7<0.8$。若上游存在首次点火位置，在此之前气流必沿该等熵支运动，温度不可能达到点火阈值。
+
+设激波半径为 $s$。反应速率有限，激波面上没有集中源项。由 Rankine--Hugoniot 条件，$m$、$J$、$Y_i$ 和 $H+e_{\rm ch}$ 连续，因此 $H$ 也连续。在固定 $J,H$ 下，速度满足 $Au^2-Ju+bH=0$。令
+\begin{equation}\label{eq:velocity}
+ d=\sqrt{J^2-4AbH},\qquad
+ u=\frac{2bH}{J+d},\qquad
+ d=J-2Au=\frac{c^2-u^2}{\gamma u} .
+\end{equation}
+式 \eqref{eq:velocity} 对应小根，取 $d>0$ 得到亚声速支。上游为大根，两根在激波处对应相同的 $J$ 与 $H$。压缩导致 $u$ 下降，同时 $\rho=m/(r^2u)$ 与 $p=m(J-u)/r^2$ 均增加。
+
+下面验证熵条件。设 $x>1$ 为波前马赫数平方，由二次方程两根的关系可得密度比与压强比
+\[
+ \frac{\rho_+}{\rho_-}=\frac{(\gamma+1)x}{2+(\gamma-1)x},\qquad
+ \frac{p_+}{p_-}=\frac{2\gamma x-\gamma+1}{\gamma+1}.
+\]
+令 $K=p/\rho^\gamma$。则 $\log(K_+/K_-)$ 在 $x=1$ 处等于零，并且
+\[
+ \frac{\dd}{\dd x}\log\frac{K_+}{K_-}
+ =
+ \frac{2\gamma(\gamma-1)(x-1)^2}
+ {(2\gamma x-\gamma+1)x[2+(\gamma-1)x]}>0 .
+\]
+所以从大根到小根的跳跃为熵容许压缩激波。
+
+\section{波后流动与出口压力}
+
+波后为亚声速流，且放热非负。由 $u^2<c^2$ 和 $H\ge H_0$ 得
+\[
+ T>\frac{2(\gamma-1)H_0}{\gamma(\gamma+1)}=\frac{15}{14},
+\]
+故波后始终有 $\phi=1$。以通过激波的时刻为 $\tau=0$，则 $H(\tau)=H_0+Q(\tau)$。由 $\dd r/\dd\tau=u$，波后流动满足初值问题
+\begin{equation}\label{eq:ivp}
+ \frac{\dd r}{\dd\tau}=u,\qquad
+ \frac{\dd J}{\dd\tau}=uF,\qquad
+ r(0)=s,\quad J(0)=j(s).
+\end{equation}
+若流动在抵达出口前重新达到声速，上式就会退化。下面排除这种可能。
+
+\begin{lemma}[统一亚声速界]\label{lem:global}
+对任意容许网络和 $1\le s\le R$，方程 \eqref{eq:ivp} 的解唯一延拓至出口。从激波至出口，其状态满足
+\begin{equation}\label{eq:global}
+  \frac{33}{14}\le J<3.43,\quad d>0.869,\quad
+  0.41<u<0.87,\quad W>1.489 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由 \eqref{eq:up} 可知 $j(1)=33/14$、$j'(r)>0$。小根支上 $J'=2W/r>0$，所以 $J\ge33/14$。放热限制给出 $H\le4.9$，据此
+\[
+ d^2\ge(33/14)^2-4Ab\cdot4.9>0.869^2.
+\]
+两侧均有 $Ju\ge bH_0$，上游取 $J=j,u=U$。由 $J'=2(J-u)/r$ 得
+\[
+  (J^2)'\le\frac{4}{r}(J^2-bH_0).
+\]
+先在上游积分至 $s$，再用 $J(s)=j(s)$ 在下游继续积分，便有
+\[
+ J^2\le bH_0+[j(1)^2-bH_0]r^4<3.43^2 .
+\]
+因 $u_J=-u/d$、$u_H=b/d$，在矩形 $[33/14,3.43]\times[4.5,4.9]$ 的角点即可求出 $u$ 与 $W=J-u$ 的界。故解始终位于 $d,u>0$ 的紧集内，可唯一延拓。又 $r_\tau>0.41$，故在有限时间内抵达出口。
+\end{proof}
+
+记气体从激波流至出口所需的时间为 $t(s)$。由此定义出口压力函数
+\begin{equation}\label{eq:outlet}
+ P(s)=\frac{m}{R^2}W\big(J(t(s);s),H(t(s))\big),\qquad r(t(s);s)=R .
+\end{equation}
+任一波前超声速、波后亚声速且仅含一道熵容许压缩激波的分段光滑径向解都满足上述初值问题。反之，由引理 \ref{lem:global}，每个满足 $P(s)=p_e$ 的 $s\in(1,R)$ 唯一确定一个这样的解。记 $\pin=P(1)$、$\pf=P(R)$，端点仅用于划分背压区间。

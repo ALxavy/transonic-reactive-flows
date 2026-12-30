@@ -1,0 +1,46 @@
+\section{多解背压集合的长度与十一解实例}
+
+对第 \ref{chap:model} 章的网络，令 $E_j=\{p>0:N_{\ct}(p)\ge2j\}$，以 $|E_j|$ 表示其总长度。在式 \eqref{eq:progress} 的模型中，以下结论也成立，此时把 $t,t_*$ 换成 $X,X(1)$。
+
+\begin{theorem}[多解背压的总长度]\label{thm:width}
+令 $d_{\rm f}=3/\sqrt5$。则
+\begin{equation}\label{eq:width}
+ \sum_{j\ge1}|E_j|=\int_0^{t_*}(-\dot{\pt})_+\,\dd t
+ < C_*:=\frac{m}{2AR^2}\left(d_{\rm f}-\sqrt{d_{\rm f}^2-4Ab\cdot0.4}\right).
+\end{equation}
+其中 $x_+=\max\{x,0\}$。左侧总和与 $|E_1|$ 的上确界均为 $C_*$。
+\end{theorem}
+\begin{proof}
+由解析性，临界值与端点值只有有限个。避开这些值，因 $\pf<\pin$，向上与向下穿越次数之差为零或一。向下穿越次数 $\lfloor N_{\ct}(p)/2\rfloor$ 恰为满足 $p\in E_j$ 的正整数 $j$ 的个数。对 $p$ 积分，每个下降段贡献其压力降，得到等式。
+
+由 $J_e'<0$ 知 $J_e\ge j(R)$，故 $d^2\ge d_{\rm f}^2-4AbQ$，其中 $d_{\rm f}^2=j(R)^2-4AbH_0$。由式 \eqref{eq:variation} 或 \eqref{eq:progress}，$(-\dot{\pt})_+\le aQ'$，在 $Q'>0$ 时严格成立。以 $q=Q$ 换元，上界为
+\[
+ \frac{mb}{R^2}\int_0^{0.4}\frac{\dd q}{\sqrt{d_{\rm f}^2-4Abq}}=C_* .
+\]
+若无放热，左侧为零。为证最优性，取单步反应 $g_k=0.4k\ee^{-kt}$。当 $k\to\infty$，取 $t_k=k^{-1/2}$，则 $Q_k(t_k)\to0.4$。因 $t_*>0.28$ 且 $\dot J=u\Lambda$ 一致有界，$J_e(s(t_k))\to j(R)$。由式 \eqref{eq:velocity} 的小根 $u=(J-d)/(2A)$，得 $\pf-\pt_k(t_k)\to C_*$。当 $k$ 充分大时，单步反应的两解区间宽度 $\pf-P_{\min}\ge\pf-\pt_k(t_k)$，故两项上确界均为 $C_*$。
+\end{proof}
+
+由于 $E_{j+1}\subseteq E_j$，有 $j|E_j|<C_*\approx0.115719$。例如，使解数至少为十一的背压集合包含于 $E_5$，故总长度小于 $0.02315$。对十一解尚未证明最优性。
+
+对五条并联链 $\ct_5$，$t_1=20/250563627254501$。由式 \eqref{eq:height}，十一解区间宽度满足 $0.06t_1<A_1-\pf<1.46t_1<1.17\times10^{-13}$。因此可取
+\begin{equation}\label{eq:casepressure}
+ p_e=\pf+t_1/20 .
+\end{equation}
+\begin{table}[!htbp]
+\centering\caption{十一种稳态的停留时间及激波到出口的距离}\label{tab:five}
+{\zihao{5}\renewcommand{\arraystretch}{1.55}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rccrcc@{}}
+\toprule
+序号 & $t$ & $R-s$ & 序号 & $t$ & $R-s$\\
+\midrule
+1 & $1.3218{\times}10^{-15}$ & $8.8667{\times}10^{-16}$ & 7 & $1.4151{\times}10^{-7}$ & $9.4931{\times}10^{-8}$\\
+2 & $2.8142{\times}10^{-14}$ & $1.8878{\times}10^{-14}$ & 8 & $3.5718{\times}10^{-6}$ & $2.3960{\times}10^{-6}$\\
+3 & $5.6847{\times}10^{-13}$ & $3.8134{\times}10^{-13}$ & 9 & $7.0600{\times}10^{-5}$ & $4.7367{\times}10^{-5}$\\
+4 & $1.4218{\times}10^{-11}$ & $9.5375{\times}10^{-12}$ & 10 & $1.8024{\times}10^{-3}$ & $1.2110{\times}10^{-3}$\\
+5 & $2.8359{\times}10^{-10}$ & $1.9024{\times}10^{-10}$ & 11 & $3.1290{\times}10^{-2}$ & $2.2476{\times}10^{-2}$\\
+6 & $7.1262{\times}10^{-9}$ & $4.7804{\times}10^{-9}$ & & & \\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+表 \ref{tab:five} 按停留时间递增编号。由推论 \ref{cor:inverse}，同一背压下半径越小，$J_e$ 越大，出口速度越高，密度越低。因此表中十一种稳态的出口密度依次递减。最远与最近的激波到出口的距离之比约为 $2.53\times10^{13}$。若背压降低 $t_1/20\approx3.9910\times10^{-15}$，第一支解到达出口，管内只剩十个解。

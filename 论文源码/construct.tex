@@ -1,0 +1,84 @@
+\chapter{并联两步反应链的解数分类}\label{chap:construct}
+
+\section{时间尺度分离的反应链}
+
+单步反应在点火后立即放热。若让中间产物先积累、再放热，就能把放热高峰推迟到指定时刻。我们要求各峰足以越过阈值，同时使所有峰的总面积不超过 $0.4$。
+
+取 $n$ 条并联反应链 $\mathrm A_i\to\mathrm B_i\to\mathrm C$。第 $i$ 条链的两步共用速率常数 $k_i$。令
+\begin{equation}\label{eq:rates}
+ L=500,\qquad \delta=\frac1{10n},\qquad
+ t_i=\frac{0.4L^{i-1}}{(80+\delta)\sum_{j=1}^n L^{j-1}},\qquad
+ k_i=\frac1{t_i}.
+\end{equation}
+取入口质量分数 $w_i=t_i/\sum_jt_j$ 给组分 $\mathrm A_i$，其余组分为零。令
+\[
+ e_{\mathrm A_i}=0.4,\qquad e_{\mathrm B_i}=0.4\cdot80/(80+\delta),\qquad e_{\mathrm C}=0 .
+\]
+每步均放热，最终所有反应物转化为 $\mathrm C$，故 $Q(\infty)=0.4$。由式 \eqref{eq:omega} 依次求解，得
+\[
+ Y_{\mathrm A_i}=w_i\ee^{-t/t_i},\qquad Y_{\mathrm B_i}=w_i(t/t_i)\ee^{-t/t_i}.
+\]
+代入式 \eqref{eq:heat}，利用 $(80+\delta)\sum_jt_j=0.4$，可得
+\begin{equation}\label{eq:g}
+ g(t)=\sum_{i=1}^n\big(\delta+80t/t_i\big)\ee^{-t/t_i}.
+\end{equation}
+
+第 $i$ 条链第二步的放热率 $f_i(t)=80(t/t_i)\ee^{-t/t_i}$ 在 $t=t_i$ 时达到峰值 $80/\ee$，而峰的面积为 $80t_i$。缩短反应时间可以减小放热量而保持峰高不变。取相邻时间尺度之比为 $500$ 是为了分离各峰，下文只需这一充分条件。
+
+\section{其他反应链对单个放热峰的影响}
+
+以下撇号表示对时间 $t$ 求导。固定 $i$，令 $y=t/t_i\ge0.1$。对较早的峰 $j<i$，置 $x=t/t_j=y\,500^{i-j}$，故 $x\ge50\cdot500^{i-j-1}$。由 $t_i/t_j=x/y\le10x$，
+\begin{equation}\label{eq:earlier}
+ f_j+t_i|f_j'|\le80[x+10x(1+x)]\ee^{-x}<\ee^{-0.7x}.
+\end{equation}
+为验证最后一个不等式，记 $q(x)=80[x+10x(1+x)]$。在 $x=50$ 时 $q(50)=2044000<\ee^{15}$，且 $q'(x)/q(x)\le2/x\le0.04<0.3$。比较 $q(x)$ 和 $\ee^{0.3x}$ 即得结论。因为 $500^{k-1}\ge k$ 对 $k\ge1$ 成立，对较早各峰求和可用 $\sum_{k\ge1}\ee^{-35k}<10^{-12}$ 控制。
+
+对 $j>i$，由 $|(1-x)\ee^{-x}|\le1$（$x\ge0$）及 $\sum_{j>i}t_i/t_j<1/499$ 得
+\begin{equation}\label{eq:later}
+ \sum_{j>i} f_j\le80y/499,\qquad
+ t_i\sum_{j>i}|f'_j|\le80/499 .
+\end{equation}
+第一步反应的总放热率随 $t$ 递减且至多为 $n\delta=0.1$。令 $v=t_i/t_j$，由 $v\ee^{-yv}\le10/\ee$，其导数的绝对值乘以 $t_i$ 至多为 $10n\delta/\ee=1/\ee$。
+
+\section{放热峰与压力极值}
+
+\begin{prop}[压力极值的个数与次序]\label{prop:folds}
+沿 $t$ 递增的方向，压力曲线恰有 $2n$ 个临界点。对每个 $i$，先有一个非退化极大点 $t_i^a\in(0.1t_i,0.3t_i)$，再有一个非退化极小点 $t_i^b\in(2.5t_i,4t_i)$。记极大值为 $A_i=\pt(t_i^a)$，极小值为 $B_i=\pt(t_i^b)$。压力曲线在各相邻极值之间严格单调。
+\end{prop}
+
+\begin{proof}
+由式 \eqref{eq:variation}，只需求出 $g-\Gamma$ 的全部零点。由式 \eqref{eq:rates} 知 $4t_n\le4\sum_jt_j<0.02$，各峰附近均可使用引理 \ref{lem:short}。
+
+在第一个峰之前 $t\le0.1t_1$ 时，
+\[
+ g(t)\le0.1+8\sum_{j=1}^n t_1/t_j
+ \le0.1+8\cdot500/499<10<\Gamma .
+\]
+当 $0.3\le y\le2.5$ 时，$f_i$ 在端点取最小值，故 $g\ge f_i>15.3>\Gamma$。
+
+相邻两峰之间，从 $4t_i$ 到 $0.1t_{i+1}=50t_i$，即 $4\le y\le50$。由 \eqref{eq:earlier}、\eqref{eq:later} 得上界
+\[
+ g\le80y\ee^{-y}+80y/499+0.1+10^{-12}.
+\]
+右端关于 $y$ 的二阶导数为 $80(y-2)\ee^{-y}>0$，只需检查 $y=4,50$。两端都小于 $10$。当 $t\ge4t_n$ 时，所有峰均递减，由式 \eqref{eq:earlier} 得 $g<320\ee^{-4}+0.1+10^{-12}<7.5<\Gamma$。因此只需考察表 \ref{tab:windows} 所列的两类区间。
+
+\begin{table}[!htbp]
+ \centering
+ \caption{每个放热峰与流动阈值的两个交点区间}\label{tab:windows}
+ {\zihao{5}\renewcommand{\arraystretch}{1.45}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+ \toprule
+ 时间区间 & 放热率的导数界 & $g-\Gamma$ 的端点符号\\
+ \midrule
+ $[0.1t_i,0.3t_i]$ & $t_i g'>40$ & 负、正\\
+ $[2.5t_i,4t_i]$ & $t_i g'<-4$ & 正、负\\
+ \bottomrule
+ \end{tabular*}}
+\end{table}
+
+在第一类区间，$t_i f_i'=80(1-y)\ee^{-y}\ge56\ee^{-0.3}$。减去较早及较晚峰的导数误差和第一步导数的绝对值，即 $10^{-12}+80/499+1/\ee$，仍大于 $40$。
+
+在第二类区间，$80(1-y)\ee^{-y}$ 随 $y$ 增加，最大值为 $-240\ee^{-4}$。加上其余各峰的导数误差 $10^{-12}+80/499$，仍小于 $-4$。第一步放热率的导数非正。
+
+在任一交点处，引理 \ref{lem:short} 给出 $0<t_i\dot\Gamma<90t_i<0.45$。由表 \ref{tab:windows}，每个候选区间内所有交点的穿越方向一致，端点异号，故恰有一个交点。由式 \eqref{eq:variation}，第一类交点对应压力由上升转为下降，第二类由下降转为上升。交点处 $\dot g-\dot\Gamma$ 非零，故相应压力极值非退化。
+\end{proof}
+

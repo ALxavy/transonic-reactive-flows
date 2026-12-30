@@ -1,0 +1,71 @@
+import TransonicVerification.Basic
+import TransonicVerification.ScalarBounds
+import TransonicVerification.WidthIntegral
+import TransonicVerification.Variation
+import TransonicVerification.Entropy
+import TransonicVerification.Construct
+import TransonicVerification.Kinetics
+import TransonicVerification.Model.StateBounds
+import TransonicVerification.Model.Upstream
+import TransonicVerification.Model.UpstreamDeriv
+import TransonicVerification.Model.UpstreamDerivBounds
+import TransonicVerification.Model.UpstreamAnalytic
+import TransonicVerification.Analysis.ODESensitivity
+import TransonicVerification.Analysis.AnalyticImplicit
+import TransonicVerification.Analysis.AnalyticGluing
+import TransonicVerification.Analysis.AnalyticODE
+import TransonicVerification.Analysis.AnalyticODEContinuation
+import TransonicVerification.Analysis.AnalyticODEExamples
+import TransonicVerification.Model.ParametricFlow
+import TransonicVerification.Model.UpstreamContinuous
+import TransonicVerification.Model.Lemma21Bounds
+import TransonicVerification.Model.Heat
+import TransonicVerification.Model.GlobalExistence
+import TransonicVerification.Model.Outlet
+import TransonicVerification.Model.ExitCurve
+import TransonicVerification.Model.ExitJDeriv
+import TransonicVerification.Model.VariationBounds
+import TransonicVerification.Model.Sensitivity
+import TransonicVerification.Model.SecondVariation
+import TransonicVerification.Model.SecondVariationInstance
+import TransonicVerification.Model.SecondDerivative
+import TransonicVerification.Model.SecondVariationIdentification
+import TransonicVerification.Model.LocalExtendedFlow
+import TransonicVerification.Model.ExitBetaDeriv
+import TransonicVerification.Model.ShortTimeSecondVariation
+import TransonicVerification.Model.Network
+import TransonicVerification.Model.NetworkBudget
+import TransonicVerification.Model.NetworkAnalytic
+import TransonicVerification.Model.SingleStep
+import TransonicVerification.Model.DepthOneNetwork
+import TransonicVerification.Model.NetworkDepth
+import TransonicVerification.Analysis.Counting
+import TransonicVerification.Analysis.FiniteZeros
+import TransonicVerification.Analysis.DepthOne
+import TransonicVerification.Analysis.DepthOneHeat
+import TransonicVerification.Construction.PeakEstimates
+import TransonicVerification.Construction.Extrema
+import TransonicVerification.Theorems.MainTheorem
+import TransonicVerification.Theorems.ActualInstantiation
+import TransonicVerification.Theorems.GammaEstimates
+import TransonicVerification.Theorems.GammaContinuity
+import TransonicVerification.Theorems.InteriorInstantiation
+import TransonicVerification.Theorems.FiniteBoundReduction
+import TransonicVerification.Theorems.FiniteBoundExtension
+import TransonicVerification.Analysis.UniformFiberBound
+import TransonicVerification.Theorems.AnalyticFlowExit
+import TransonicVerification.Theorems.NetworkAnalyticFlow
+import TransonicVerification.Theorems.DepthOneActual
+import TransonicVerification.Theorems.DepthOneEndpoint
+import TransonicVerification.Theorems.DepthOneClassification
+import TransonicVerification.Theorems.CountRealization
+import TransonicVerification.Theorems.ActualExtrema
+
+/-!
+# 三维锥形扩张管道中的跨声速燃烧反应流：公式形式化
+
+入口模块。各模块与论文公式的对应关系和验证边界见项目 `README.md`。
+
+本项目只对明确列出的公式及有限线性网络结论给出机器检查证明，
+不把数值扫描或外部研究稿结论冒充为已证定理。
+-/

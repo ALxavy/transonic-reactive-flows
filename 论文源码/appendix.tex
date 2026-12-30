@@ -1,0 +1,40 @@
+\heading{附录 A\quad 区间计算方法}
+\setcounter{equation}{0}
+\setcounter{table}{0}
+\renewcommand{\theequation}{A\arabic{equation}}
+\renewcommand{\thetable}{A\arabic{table}}
+\label{app:verify}
+
+\appendixsection{五条两步链的激波位置}
+
+为计算表 \ref{tab:five} 中的激波位置，令 $W_e=R^2p_e/m$。对给定的 $t$，将 $J_e=W_e+u_e$ 代入式 \eqref{eq:J}，取正根得
+\begin{equation}\label{app:reverse}
+      u_e=\frac{2bH(t)}{W_e+\sqrt{W_e^2+2b^2H(t)}} .
+\end{equation}
+从 $(R,W_e+u_e)$ 沿式 \eqref{eq:ivp} 反向积分至 $\tau=0$。若 $1<r(0)<R$，则残差 $J(0)-j(r(0))$ 为零等价于满足激波跃迁条件。计算程序对每个候选时间区间检验两端残差异号，并给出整个区间内 $R-r(0)$ 的上下界。
+
+每步先把 $r,J$ 的初始区间分别向左扩展两倍和六倍步长，再在扩展区间内验证 $r>0$、$J^2-4AbH>0$、$0<r_\tau<2$ 和 $0<J_\tau<6$。由导数界知，解在一步之内不会离开扩展区间。泰勒展开保留至八阶，用上述区间估计九阶余项。运算以 $10^{-48}$ 为单位向外舍入。十一个互不相交的区间各含至少一根，由定理 \ref{thm:count} 知每个区间恰含一根，且没有遗漏。
+
+\appendixsection{状态依赖反应速率的独立复算}
+
+对式 \eqref{eq:dyivp} 及其变分方程作区间积分。将参数矩形四等分，各用 $512$ 步二阶泰勒展开并估计三阶余项。对两个角点和十一个半径区间的端点，采用十二步十阶展开并估计十一阶余项。这里只验证固定 $\kappa$ 时的压力残差，过渡区内的计数还要用到 $\kappa$ 对半径的导数。
+
+\appendixsection{计算程序及其用途}
+
+\begin{table}[!htbp]
+\centering
+\caption{计算程序与验证对象}\label{app:code}
+{\zihao{5}\renewcommand{\arraystretch}{1.38}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+程序 & 验证对象\\
+\midrule
+verify\_bounds.py & 定位误差界、背压总长度上界及区间宽度之比\\
+verify\_roots.py & 五条并联链的根区间及两端残差\\
+turning\_levels.py & 两种长链的临界压力区间\\
+phase\_verify.py & 已知临界压力次序下的分段计数\\
+primitive\_check.py & 常数乘子下的压力偏导数与端点残差\\
+coexist.py 和 rough\_check.py & 根区间、频率覆盖及径向线性化估计\\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
